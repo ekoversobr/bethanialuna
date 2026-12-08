@@ -24,19 +24,26 @@ CLINICA = {
     "endpoint": "",  # App da Web da planilha própria da clínica
 }
 
+# Os principais aparecem na página inicial e são os sitelinks do Google Ads.
 TRATAMENTOS = [
     {"slug": "facetas-em-resina", "nome": "Facetas em resina", "servico_msg": "facetas em resina",
      "sub": "Ajuste a cor, o formato e pequenos espaços dos dentes da frente."},
-    {"slug": "reabilitacao-oral", "nome": "Reabilitação oral", "servico_msg": "reabilitação oral",
-     "sub": "Para dentes desgastados, quebrados ou perdidos: um plano para a boca toda."},
-    {"slug": "protese-dentaria", "nome": "Prótese dentária", "servico_msg": "prótese dentária",
-     "sub": "Reponha dentes perdidos com a opção indicada para o seu caso."},
     {"slug": "implantes-dentarios", "nome": "Implantes dentários", "servico_msg": "implante dentário",
      "sub": "Uma solução fixa para o lugar do dente que falta."},
-    {"slug": "clareamento-dental", "nome": "Clareamento dental", "servico_msg": "clareamento dental",
-     "sub": "Clareie os dentes com orientação da dentista."},
+    {"slug": "protese-dentaria", "nome": "Próteses dentárias", "servico_msg": "prótese dentária",
+     "sub": "Reponha dentes perdidos com a opção indicada para o seu caso."},
+    {"slug": "extracao-de-siso", "nome": "Extração de siso", "servico_msg": "extração de siso",
+     "sub": "Siso doendo ou sem espaço para nascer? Agende uma avaliação."},
     {"slug": "tratamento-de-canal", "nome": "Tratamento de canal", "servico_msg": "tratamento de canal",
      "sub": "Trate o dente por dentro e mantenha o seu dente natural."},
+]
+
+# Continuam com página própria, mas fora da lista principal.
+SECUNDARIOS = [
+    {"slug": "reabilitacao-oral", "nome": "Reabilitação oral", "servico_msg": "reabilitação oral",
+     "sub": "Para dentes desgastados, quebrados ou perdidos: um plano para a boca toda."},
+    {"slug": "clareamento-dental", "nome": "Clareamento dental", "servico_msg": "clareamento dental",
+     "sub": "Clareie os dentes com orientação da dentista."},
 ]
 
 PERGUNTAS = [

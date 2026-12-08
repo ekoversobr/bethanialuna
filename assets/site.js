@@ -41,27 +41,14 @@
     pintar();
   });
 
-  // O botão flutuante só aparece depois da abertura, que já tem o próprio botão.
-  var hero = document.querySelector(".hero"), flut = document.querySelector(".flutuante");
-  if (hero && flut && window.IntersectionObserver) new IntersectionObserver(function (e) {
-    flut.classList.toggle("oculto", e[0].isIntersecting);
-  }).observe(hero);
-
   var form = document.getElementById("form-agendar");
   if (form) form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var envio = document.getElementById("wa-envio");
-    var aviso = document.getElementById("form-aviso");
     var nome = form.nome.value.trim().replace(/\s+/g, " ");
     var proc = form.procedimento.value;
-    if (nome.length < 2) {
-      aviso.textContent = "Informe seu nome para continuar.";
-      form.nome.focus();
-      return;
-    }
-    aviso.textContent = "";
     envio.href = envio.href.split("?")[0] + "?text=" + encodeURIComponent(
-      "Olá! Me chamo " + nome + ". Vim pelo site da Clínica Bethânia Luna e gostaria de agendar uma avaliação" +
+      "Olá! " + (nome ? "Me chamo " + nome + ". " : "") + "Vim pelo site da Clínica Bethânia Luna e gostaria de agendar uma avaliação" +
       (proc ? " de " + proc : "") + "." + sufixo);
     avisar(proc || "outro");
     envio.click();

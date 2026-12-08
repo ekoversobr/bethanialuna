@@ -1,5 +1,5 @@
 @font-face { font-family: Ysabeau; src: url(ysabeau.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
-:root { --pele: #e2ab76; --preto: #000; --mar: #124e57; --suave: #54483e; --linha: #d9cdc2; }
+:root { --pele: #e2ab76; --preto: #000; --mar: #124e57; --zap: #0a7438; --suave: #54483e; --linha: #d9cdc2; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 1.19rem/1.5 Ysabeau, "Gill Sans", Candara, sans-serif; color: var(--preto); background: #fff; font-variant-numeric: lining-nums; }
@@ -15,15 +15,17 @@ p { margin: 0; }
 .topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
 .marca { font-size: 1.65rem; font-weight: 500; line-height: 1; text-decoration: none; letter-spacing: -.01em; }
 .marca small { display: block; font-size: .95rem; font-weight: 400; letter-spacing: 0; margin-bottom: 2px; }
-.topo nav { display: none; gap: 30px; }
+.topo nav { display: none; align-items: center; gap: 30px; }
 .topo nav a { text-decoration: none; font-weight: 500; }
 .topo nav a:hover { text-decoration: underline; }
 
 .hero { display: grid; gap: 40px; padding: 26px 0 44px; }
 .lead { font-size: 1.35rem; line-height: 1.4; max-width: 30em; margin: 20px 0 26px; }
 .nota-google { margin-top: 18px; font-size: 1.05rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border: 2px solid #000; border-radius: 999px; background: #000; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
-.btn:hover { background: #2b1c10; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border: 2px solid var(--zap); border-radius: 999px; background: var(--zap); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #075a2b; border-color: #075a2b; }
+.btn-topo { min-height: 46px; padding: 8px 20px; }
+.topo nav .btn-topo:hover { text-decoration: none; }
 .sorriso svg { display: block; width: 100%; height: auto; }
 .tom { fill: var(--tom, #f8eedb); transition: fill .35s; }
 .tons { border: 0; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -60,15 +62,13 @@ details p { padding: 0 0 22px; max-width: 34em; color: var(--suave); }
 .orla-dados { display: grid; gap: 26px; margin: 32px 0 36px; }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-linha { background: transparent; border-color: #fff; }
-.btn-linha:hover { background: #fff; color: var(--mar); }
+.btn-linha:hover { background: #fff; border-color: #fff; color: var(--mar); }
 .rodape { background: #000; color: #fff; padding: 44px 0 110px; font-size: 1.05rem; }
 .rodape p { margin-bottom: 8px; }
 .rodape-nome { font-size: 1.5rem; }
 .rodape a { margin-right: 18px; }
-.flutuante { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 9; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: grid; place-items: center; }
-.flutuante.oculto { visibility: hidden; }
-.flutuante img { width: 32px; height: 32px; }
-.flutuante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* No celular, barra fixa; no computador, botão no canto. Sempre visível. */
+.flutuante { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 9; border-color: #fff; }
 
 .texto { padding: 36px 0 80px; max-width: 720px; }
 .texto h1 { font-size: 2.8rem; margin-bottom: 20px; }
@@ -81,8 +81,6 @@ details p { padding: 0 0 22px; max-width: 34em; color: var(--suave); }
 .lp-card label { display: block; font-weight: 600; margin: 14px 0 5px; }
 .lp-card input, .lp-card select { width: 100%; min-height: 54px; padding: 10px 14px; font: inherit; color: #000; background: #fff; border: 1.5px solid #8a7a6c; border-radius: 12px; }
 .lp-card .btn { width: 100%; margin-top: 22px; }
-#form-aviso { color: #a3200d; font-weight: 600; margin-top: 8px; }
-#form-aviso:empty { display: none; }
 .lp-nota { margin-top: 10px; font-size: 1.05rem; text-align: center; }
 .lp-rodape { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linha); font-size: .98rem; color: var(--suave); }
 
@@ -95,5 +93,6 @@ details p { padding: 0 0 22px; max-width: 34em; color: var(--suave); }
   .tratamentos strong { font-size: 2rem; }
   .passos ol, .orla-dados { grid-template-columns: repeat(3, 1fr); gap: 40px; }
   .rodape { padding-bottom: 48px; }
+  .flutuante { left: auto; right: 24px; bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tom { transition: none; } }

@@ -10,9 +10,10 @@ from urllib.parse import quote, urlparse
 sys.dont_write_bytecode = True
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "_fonte"))
-from conteudo import CLINICA as C, TRATAMENTOS, PERGUNTAS, MSG_HOME  # noqa: E402
+from conteudo import CLINICA as C, TRATAMENTOS, SECUNDARIOS, PERGUNTAS, MSG_HOME  # noqa: E402
 
 E = html.escape
+TODOS = TRATAMENTOS + SECUNDARIOS
 CRO = C["rt_cro"] or "CRO-PB a confirmar"
 ENDERECO = f'{C["rua"]}, {C["bairro"]}, {C["cidade"]} - {C["uf"]}, CEP {C["cep"]}'
 MAPA = "https://www.google.com/maps/search/?api=1&query=" + quote(f'{C["nome"]}, {ENDERECO}')
@@ -134,7 +135,7 @@ def marca(p):
 def topo(p):
     return f"""<header class="topo in">
   {marca(p)}
-  <nav aria-label="Menu"><a href="{p}#facetas">Facetas</a><a href="{p}#tratamentos">Tratamentos</a><a href="{p}#onde-estamos">Onde estamos</a></nav>
+  <nav aria-label="Menu"><a href="{p}#facetas">Facetas</a><a href="{p}#tratamentos">Tratamentos</a><a href="{p}#onde-estamos">Onde estamos</a>{botao("WhatsApp", p, "btn btn-topo")}</nav>
 </header>
 """
 
@@ -149,7 +150,7 @@ def rodape(p):
     <p><a href="https://www.instagram.com/{C["instagram"]}/" target="_blank" rel="noopener">Instagram</a> <a href="{p}privacidade/">Política de privacidade</a></p>
   </div>
 </footer>
-{botao("Falar pelo WhatsApp", p, "flutuante")}
+{botao("Agendar pelo WhatsApp", p, "btn flutuante")}
 </body>
 </html>
 """
@@ -168,7 +169,7 @@ def inicial():
     <div class="hero-texto">
       <h1>Facetas em resina em João Pessoa</h1>
       <p class="lead">Sorrisos que unem naturalidade, estética e propósito, com a {E(C["rt_nome"])}, na orla de Manaíra.</p>
-      {botao("Agendar avaliação")}
+      {botao("Agendar pelo WhatsApp")}
       <p class="nota-google"><a href="{C["google_link"]}" target="_blank" rel="noopener">Nota {C["google_nota"]} no Google, com {C["google_avaliacoes"]} avaliações</a> <span>({C["google_data"]})</span></p>
     </div>
     {sorriso()}
@@ -182,11 +183,11 @@ def inicial():
     </div>
 </section>
 <section class="secao in" id="tratamentos">
-    <h2>Tratamentos</h2>
+    <h2>Principais tratamentos</h2>
     <ul class="tratamentos">
 {linhas}
     </ul>
-    <p class="outros">Procura outro tratamento? Conte para a equipe pelo WhatsApp.</p>
+    <p class="outros">Também fazemos <a href="reabilitacao-oral/">reabilitação oral</a> e <a href="clareamento-dental/">clareamento dental</a>.</p>
 </section>
 <section class="secao passos">
   <div class="in">
@@ -206,7 +207,7 @@ def inicial():
       <p><strong>Horário</strong>{horario}</p>
       <p><strong>Responsável técnica</strong>{E(C["rt_nome"])}<br>{E(C["rt_cargo"])}, {E(CRO)}</p>
     </div>
-    <p class="acoes">{botao("Agendar avaliação")}<a class="btn btn-linha" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
+    <p class="acoes">{botao("Agendar pelo WhatsApp")}<a class="btn btn-linha" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
   </div>
 </section>
 </main>
@@ -215,7 +216,7 @@ def inicial():
 
 def servico(t):
     p = "../"
-    ops = "\n".join(f'        <option value="{E(x["servico_msg"])}"{" selected" if x is t else ""}>{E(x["nome"])}</option>' for x in TRATAMENTOS)
+    ops = "\n".join(f'        <option value="{E(x["servico_msg"])}"{" selected" if x is t else ""}>{E(x["nome"])}</option>' for x in TODOS)
     escrever(f'{t["slug"]}/index.html', cabeca(
         f'{t["nome"]} em {C["bairro"]}, {C["cidade"]} | {C["nome"]}',
         f'{t["nome"]} em {C["bairro"]}, {C["cidade"]}. Agende sua avaliação na {C["nome"]} pelo WhatsApp.',
@@ -224,15 +225,14 @@ def servico(t):
   <h1>{E(t["nome"])} em {E(C["bairro"])}</h1>
   <p class="lead">{E(t["sub"])}</p>
   <form id="form-agendar" novalidate>
-    <label for="nome">Seu nome</label>
-    <input id="nome" name="nome" autocomplete="given-name" maxlength="60" required aria-describedby="form-aviso">
+    <label for="nome">Seu nome (opcional)</label>
+    <input id="nome" name="nome" autocomplete="given-name" maxlength="60">
     <label for="procedimento">Tratamento</label>
     <select id="procedimento" name="procedimento">
 {ops}
         <option value="">Outro tratamento</option>
     </select>
-    <button type="submit" class="btn">{icone_wa(p, 22)}<span>Agendar avaliação</span></button>
-    <p id="form-aviso" role="status"></p>
+    <button type="submit" class="btn">{icone_wa(p, 22)}<span>Agendar pelo WhatsApp</span></button>
   </form>
   <a id="wa-envio" hidden href="https://wa.me/{C["whatsapp"]}" target="_blank" rel="noopener">WhatsApp</a>
   <p class="lp-nota">O WhatsApp abre com a mensagem pronta. É só enviar.</p>
@@ -275,7 +275,7 @@ def extras():
 <meta name="robots" content="noindex"><title>Página não encontrada | {C["nome"]}</title><link rel="stylesheet" href="{base}assets/site.css"></head>
 <body><main class="in texto"><h1>Página não encontrada</h1><p><a href="{base}">Ir para a página inicial</a></p></main></body></html>
 """)
-    urls = [""] + [t["slug"] + "/" for t in TRATAMENTOS] + ["privacidade/"]
+    urls = [""] + [t["slug"] + "/" for t in TODOS] + ["privacidade/"]
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
              + "".join(f'  <url><loc>{C["url_base"]}{u}</loc></url>\n' for u in urls) + "</urlset>\n")
     escrever("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {C['url_base']}sitemap.xml\n")
@@ -285,7 +285,7 @@ def extras():
 
 if __name__ == "__main__":
     inicial()
-    for t in TRATAMENTOS:
+    for t in TODOS:
         servico(t)
     privacidade()
     extras()
