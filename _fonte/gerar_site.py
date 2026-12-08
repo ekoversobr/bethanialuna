@@ -92,6 +92,13 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
                "j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);"
                f"}})(window,document,'script','dataLayer','{C['gtm']}');</script>\n")
         ns = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={C["gtm"]}" height="0" width="0" style="display:none"></iframe></noscript>\n'
+    ads = ""
+    if C["ads_id"]:
+        # Sem sinais de personalização: site de saúde não deve alimentar remarketing.
+        ads = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["ads_id"]}"></script>\n'
+               "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+               "gtag('js',new Date());gtag('set','allow_ad_personalization_signals',false);"
+               f"gtag('config','{C['ads_id']}');</script>\n")
     dados = {
         "@context": "https://schema.org", "@type": "Dentist", "name": C["nome"], "url": C["url_base"],
         "image": C["url_base"] + "assets/compartilhar.png", "telephone": "+" + C["whatsapp"],
@@ -109,7 +116,7 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-{gtm}<meta name="viewport" content="width=device-width, initial-scale=1">
+{gtm}{ads}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
@@ -122,7 +129,7 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}assets/site.css?v={versao("site.css")}">
-{ldj}<script src="{p}assets/site.js?v={versao("site.js")}" data-endpoint="{E(C["endpoint"])}" defer></script>
+{ldj}<script src="{p}assets/site.js?v={versao("site.js")}" data-endpoint="{E(C["endpoint"])}" data-contato="{E(C["ads_contato"])}" defer></script>
 </head>
 <body class="{classe}">
 {ns}"""
@@ -248,6 +255,8 @@ def privacidade():
     med = ""
     if C["endpoint"]:
         med += "<h2>Cliques em anúncios</h2><p>Se você chega por um anúncio do Google, o site cria um código de atendimento, guarda no seu navegador por até 90 dias e o inclui na mensagem do WhatsApp. O código, o identificador do clique e a página visitada vão para uma planilha de acesso restrito da clínica e da agência, sem nome nem telefone. Isso mostra quais anúncios geram atendimento.</p>"
+    if C["ads_id"]:
+        med += "<h2>Cookies e medição de anúncios</h2><p>O site usa a tag do Google Ads para saber quais anúncios levam a um clique no botão do WhatsApp. Ela pode gravar cookies e enviar ao Google dados como a página visitada, o endereço IP, informações do navegador e o identificador do clique no anúncio. O nome que você digita e a conversa no WhatsApp não são enviados ao Google pelo site. A personalização de anúncios está desativada nessa tag. Você pode bloquear ou apagar os cookies no navegador; o botão do WhatsApp continua funcionando. Saiba <a href=\"https://policies.google.com/technologies/partner-sites?hl=pt-BR\">como o Google usa esses dados</a>.</p>"
     if C["gtm"]:
         med += "<h2>Cookies</h2><p>O site usa o Google Tag Manager e ferramentas de medição do Google, que podem gravar cookies. Você pode bloqueá-los no navegador.</p>"
     if not med:

@@ -20,6 +20,8 @@ CLINICA = {
     "google_link": "https://share.google/DyBjAniiO3bAxb5ix",
     "instagram": "clinicabethanialuna",
     "url_base": "https://ekoversobr.github.io/bethanialuna/",
+    "ads_id": "AW-319184529",  # tag do Google Ads da conta Dra Bethania Luna
+    "ads_contato": "AW-319184529/F06XCKTN7rIYEJG9mZgB",  # conversão "Contato": clique no WhatsApp
     "gtm": "",       # contêiner próprio da clínica (não usar o da Eko Dental)
     "endpoint": "",  # App da Web da planilha própria da clínica
 }

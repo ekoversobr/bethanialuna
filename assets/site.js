@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var ENDPOINT = document.currentScript.getAttribute("data-endpoint");
+  var CONTATO = document.currentScript.getAttribute("data-contato");
   var CHAVE = "bethanialuna_atendimento";
   var dados = {};
 
@@ -24,10 +25,19 @@
   }
   var sufixo = dados.codigo ? " (cód. " + dados.codigo + ")" : "";
 
+  var contou = false;
   function avisar(servico) {
     (window.dataLayer = window.dataLayer || []).push({
       event: "whatsapp_click", servico: servico, origem_anuncio: dados.gclid ? "google_ads" : "outra"
     });
+    // Conversão "Contato" do Google Ads: no máximo uma por visita (aba).
+    if (!CONTATO || contou || typeof window.gtag !== "function") return;
+    contou = true;
+    try {
+      if (sessionStorage.getItem("bethanialuna_contato")) return;
+      sessionStorage.setItem("bethanialuna_contato", "1");
+    } catch (e) { /* navegação privada */ }
+    window.gtag("event", "conversion", { send_to: CONTATO });
   }
 
   document.querySelectorAll("a[data-wa]").forEach(function (a) {
