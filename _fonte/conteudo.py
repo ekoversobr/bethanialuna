@@ -12,7 +12,7 @@ CLINICA = {
     "cep": "58038-100",
     "rt_nome": "Dra. Bethânia Luna",
     "rt_cargo": "Cirurgiã-dentista",
-    "rt_cro": "",  # OBRIGATÓRIO antes de publicar. Ex.: "CRO-PB 0000"
+    "rt_cro": "CRO-PB 6557",
     "horario": ["Segunda a quinta, 8h às 12h e 14h às 19h", "Sexta, 8h às 12h e 14h às 18h"],
     "google_nota": "5,0",
     "google_avaliacoes": "209",
