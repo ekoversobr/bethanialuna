@@ -40,49 +40,6 @@ def botao(texto, p="", classe="btn"):
             f'rel="noopener" data-wa data-servico="pagina principal">{icone_wa(p, 22)}<span>{E(texto)}</span></a>')
 
 
-def dente(x, y, w, h, canino=False):
-    """Contorno de um dente da frente: mais estreito na gengiva, borda arredondada."""
-    a, r = w * .13, w * .2
-    d = f"M{x+a:.1f} {y+h*.3:.1f}C{x+a:.1f} {y-h*.07:.1f} {x+w-a:.1f} {y-h*.07:.1f} {x+w-a:.1f} {y+h*.3:.1f}"
-    if canino:
-        d += (f"C{x+w:.1f} {y+h*.55:.1f} {x+w:.1f} {y+h*.68:.1f} {x+w*.98:.1f} {y+h*.8:.1f}"
-              f"C{x+w*.95:.1f} {y+h*.92:.1f} {x+w*.68:.1f} {y+h:.1f} {x+w*.5:.1f} {y+h:.1f}"
-              f"C{x+w*.32:.1f} {y+h:.1f} {x+w*.05:.1f} {y+h*.92:.1f} {x+w*.02:.1f} {y+h*.8:.1f}"
-              f"C{x:.1f} {y+h*.68:.1f} {x:.1f} {y+h*.55:.1f} {x+a:.1f} {y+h*.3:.1f}Z")
-    else:
-        d += (f"C{x+w:.1f} {y+h*.55:.1f} {x+w:.1f} {y+h*.7:.1f} {x+w:.1f} {y+h-r:.1f}"
-              f"Q{x+w:.1f} {y+h:.1f} {x+w-r:.1f} {y+h:.1f}L{x+r:.1f} {y+h:.1f}Q{x:.1f} {y+h:.1f} {x:.1f} {y+h-r:.1f}"
-              f"C{x:.1f} {y+h*.7:.1f} {x:.1f} {y+h*.55:.1f} {x+a:.1f} {y+h*.3:.1f}Z")
-    return d
-
-
-def sorriso():
-    pecas = [(6, 6, 100, 202, True), (110, 30, 94, 184, False), (208, 14, 128, 220, False),
-             (340, 14, 128, 220, False), (472, 30, 94, 184, False), (570, 6, 100, 202, True)]
-    out = ""
-    for x, y, w, h, c in pecas:
-        d = dente(x, y + 6, w, h, c)
-        out += (f'<path class="tom" d="{d}"/><path fill="url(#vol)" d="{d}"/><path fill="url(#borda)" d="{d}"/>'
-                f'<path d="M{x+w*.3:.0f} {y+h*.3:.0f}q-{w*.07:.0f} {h*.2:.0f} 0 {h*.4:.0f}" fill="none" stroke="#fff" '
-                f'stroke-opacity=".75" stroke-width="{w*.07:.0f}" stroke-linecap="round"/>')
-    return f"""<div class="sorriso">
-      <svg viewBox="0 0 676 246" role="img" aria-label="Ilustração dos seis dentes da frente">
-        <defs>
-          <linearGradient id="vol"><stop offset="0" stop-color="#7a4a1e" stop-opacity=".2"/><stop offset=".25" stop-color="#7a4a1e" stop-opacity="0"/><stop offset=".75" stop-color="#7a4a1e" stop-opacity="0"/><stop offset="1" stop-color="#7a4a1e" stop-opacity=".24"/></linearGradient>
-          <linearGradient id="borda" x2="0" y2="1"><stop offset="0" stop-color="#8a5526" stop-opacity=".2"/><stop offset=".3" stop-color="#8a5526" stop-opacity="0"/><stop offset=".82" stop-color="#9fb4c4" stop-opacity="0"/><stop offset="1" stop-color="#9fb4c4" stop-opacity=".5"/></linearGradient>
-        </defs>
-        {out}
-      </svg>
-      <fieldset class="tons">
-        <legend>Experimente um tom</legend>
-        <label><input type="radio" name="tom" value="#f1dfbd"><span>Natural</span></label>
-        <label><input type="radio" name="tom" value="#f8eedb" checked><span>Claro</span></label>
-        <label><input type="radio" name="tom" value="#fdfbf6"><span>Bem claro</span></label>
-      </fieldset>
-      <p class="aviso-ilustra">Desenho ilustrativo. O tom e o formato são definidos com a dentista.</p>
-    </div>"""
-
-
 def cabeca(titulo, desc, caminho, p, classe="", ld=True):
     url = C["url_base"] + caminho
     gtm = ns = ""
@@ -101,7 +58,7 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
                f"gtag('config','{C['ads_id']}');</script>\n")
     dados = {
         "@context": "https://schema.org", "@type": "Dentist", "name": C["nome"], "url": C["url_base"],
-        "image": C["url_base"] + "assets/compartilhar.png", "telephone": "+" + C["whatsapp"],
+        "image": C["url_base"] + "assets/compartilhar.jpg", "telephone": "+" + C["whatsapp"],
         "sameAs": ["https://www.instagram.com/" + C["instagram"] + "/"],
         "address": {"@type": "PostalAddress", "streetAddress": C["rua"], "addressLocality": C["cidade"],
                     "addressRegion": C["uf"], "postalCode": C["cep"], "addressCountry": "BR"},
@@ -120,13 +77,14 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#e2ab76">
+<meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{C["url_base"]}assets/compartilhar.png">
+<meta property="og:image" content="{C["url_base"]}assets/compartilhar.jpg">
 <meta property="og:locale" content="pt_BR">
+<link rel="preload" href="{p}assets/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}assets/site.css?v={versao("site.css")}">
 {ldj}<script src="{p}assets/site.js?v={versao("site.js")}" data-endpoint="{E(C["endpoint"])}" data-contato="{E(C["ads_contato"])}" defer></script>
@@ -172,17 +130,27 @@ def inicial():
         f'Facetas em resina em {C["cidade"]} | {C["nome"]}',
         f'Facetas em resina e odontologia em {C["bairro"]}, {C["cidade"]}. Agende sua avaliação com a {C["rt_nome"]} pelo WhatsApp.',
         "", "") + f"""<div class="abertura">
+  <picture class="abertura-foto">
+    <source media="(max-width: 700px)" srcset="assets/fotos/entrada-vertical.webp" width="766" height="1280">
+    <img src="assets/fotos/entrada.webp" width="1280" height="852" alt="Entrada da Clínica Bethânia Luna, com colunas brancas e o mar de Manaíra ao fundo" fetchpriority="high">
+  </picture>
 {topo("")}<section class="hero in">
-    <div class="hero-texto">
-      <h1>Facetas em resina em João Pessoa</h1>
-      <p class="lead">Sorrisos que unem naturalidade, estética e propósito, com a {E(C["rt_nome"])}, na orla de Manaíra.</p>
-      {botao("Agendar pelo WhatsApp")}
-      <p class="nota-google"><a href="{C["google_link"]}" target="_blank" rel="noopener">Nota {C["google_nota"]} no Google, com {C["google_avaliacoes"]} avaliações</a> <span>({C["google_data"]})</span></p>
-    </div>
-    {sorriso()}
+    <p class="sobretitulo">Odontologia estética · Manaíra</p>
+    <h1>Facetas em resina em <em>João Pessoa</em></h1>
+    <p class="lead">Sorrisos que unem naturalidade, estética e propósito, com a {E(C["rt_nome"])}, na orla de Manaíra.</p>
+    {botao("Agendar pelo WhatsApp")}
+    <p class="nota-google"><a href="{C["google_link"]}" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota {C["google_nota"]} no Google, com {C["google_avaliacoes"]} avaliações</a> <span>({C["google_data"]})</span></p>
 </section>
 </div>
 <main>
+<section class="secao in dra" id="a-dentista">
+    <img src="assets/fotos/dra-bethania.webp" width="150" height="150" alt="{E(C["rt_nome"])}" loading="lazy">
+    <div>
+      <p class="sobretitulo">Responsável técnica</p>
+      <h2>{E(C["rt_nome"])}</h2>
+      <p>{E(C["rt_cargo"])}, {E(CRO)}. Na clínica, cada tratamento começa por uma avaliação com ela, que examina, explica as opções e monta o plano para o seu caso.</p>
+    </div>
+</section>
 <section class="secao in facetas" id="facetas">
     <h2>Antes de fazer facetas, tire suas dúvidas</h2>
     <div class="faq">
@@ -207,7 +175,9 @@ def inicial():
   </div>
 </section>
 <section class="orla" id="onde-estamos">
-  <div class="in">
+  <div class="in orla-grade">
+    <img class="orla-foto" src="assets/fotos/fachada.webp" width="1280" height="852" alt="Fachada da clínica na Av. João Maurício, 1259" loading="lazy">
+    <div>
     <h2>Na orla de Manaíra</h2>
     <div class="orla-dados">
       <p><strong>Endereço</strong>{E(C["rua"])}<br>{E(C["bairro"])}, {E(C["cidade"])} - {E(C["uf"])}<br>CEP {E(C["cep"])}</p>
@@ -215,6 +185,7 @@ def inicial():
       <p><strong>Responsável técnica</strong>{E(C["rt_nome"])}<br>{E(C["rt_cargo"])}, {E(CRO)}</p>
     </div>
     <p class="acoes">{botao("Agendar pelo WhatsApp")}<a class="btn btn-linha" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
+    </div>
   </div>
 </section>
 </main>
@@ -288,7 +259,7 @@ def extras():
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
              + "".join(f'  <url><loc>{C["url_base"]}{u}</loc></url>\n' for u in urls) + "</urlset>\n")
     escrever("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {C['url_base']}sitemap.xml\n")
-    escrever("assets/favicon.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#e2ab76"/><path fill="#fff" d="{dente(17, 9, 30, 46)}"/></svg>\n')
+    escrever("assets/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c9a96e">BL</text></svg>\n')
     escrever(".nojekyll", "")
 
 

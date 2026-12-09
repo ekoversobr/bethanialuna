@@ -1,4 +1,4 @@
-/* Tons do desenho, formulário do WhatsApp e, se houver ENDPOINT, código de
+/* Formulário do WhatsApp e, se houver ENDPOINT, código de
  * atendimento (ex.: BL7F3K) para quem chega por anúncio do Google (gclid). */
 (function () {
   "use strict";
@@ -43,12 +43,6 @@
   document.querySelectorAll("a[data-wa]").forEach(function (a) {
     if (sufixo) a.href += encodeURIComponent(sufixo);
     a.addEventListener("click", function () { avisar(a.dataset.servico); });
-  });
-
-  document.querySelectorAll("input[name=tom]").forEach(function (r) {
-    function pintar() { if (r.checked) r.closest(".sorriso").style.setProperty("--tom", r.value); }
-    r.addEventListener("change", pintar);
-    pintar();
   });
 
   var form = document.getElementById("form-agendar");
