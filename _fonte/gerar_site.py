@@ -77,14 +77,14 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0f2b33">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{C["url_base"]}assets/compartilhar.jpg">
 <meta property="og:locale" content="pt_BR">
-<link rel="preload" href="{p}assets/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}assets/site.css?v={versao("site.css")}">
 {ldj}<script src="{p}assets/site.js?v={versao("site.js")}" data-endpoint="{E(C["endpoint"])}" data-contato="{E(C["ads_contato"])}" defer></script>
@@ -94,13 +94,13 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 
 
 def marca(p):
-    return f'<a class="marca" href="{p or "./"}" aria-label="{C["nome"]}, página inicial"><small>Clínica</small>Bethânia Luna</a>'
+    return f'<a class="marca" href="{p or "./"}" aria-label="{C["nome"]}, página inicial">Bethânia Luna<small>Odontologia estética</small></a>'
 
 
 def topo(p):
     return f"""<header class="topo in">
   {marca(p)}
-  <nav aria-label="Menu"><a href="{p}#facetas">Facetas</a><a href="{p}#tratamentos">Tratamentos</a><a href="{p}#onde-estamos">Onde estamos</a>{botao("WhatsApp", p, "btn btn-topo")}</nav>
+  <nav aria-label="Menu"><a href="{p}#tratamentos">Tratamentos</a><a href="{p}#facetas">Facetas</a><a href="{p}#onde-estamos">Onde estamos</a>{botao("Agendar", p, "btn btn-topo")}</nav>
 </header>
 """
 
@@ -129,40 +129,42 @@ def inicial():
     escrever("index.html", cabeca(
         f'Facetas em resina em {C["cidade"]} | {C["nome"]}',
         f'Facetas em resina e odontologia em {C["bairro"]}, {C["cidade"]}. Agende sua avaliação com a {C["rt_nome"]} pelo WhatsApp.',
-        "", "") + f"""<div class="abertura">
-  <picture class="abertura-foto">
-    <source media="(max-width: 700px)" srcset="assets/fotos/entrada-vertical.webp" width="766" height="1280">
+        "", "") + f"""{topo("")}<div class="abertura">
+  <div class="hero">
+    <h1>Facetas em resina em João Pessoa</h1>
+    <p class="lead">Sorrisos com naturalidade e propósito, planejados pela {E(C["rt_nome"])} na orla de Manaíra.</p>
+    <div class="hero-acoes">
+      {botao("Agendar pelo WhatsApp")}
+      <a class="nota-google" href="{C["google_link"]}" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>{C["google_nota"]}</b> no Google<br>{C["google_avaliacoes"]} avaliações</span></a>
+    </div>
+  </div>
+  <picture class="hero-foto">
+    <source media="(min-width: 900px)" srcset="assets/fotos/entrada-vertical.webp" width="766" height="1280">
     <img src="assets/fotos/entrada.webp" width="1280" height="852" alt="Entrada da Clínica Bethânia Luna, com colunas brancas e o mar de Manaíra ao fundo" fetchpriority="high">
   </picture>
-{topo("")}<section class="hero in">
-    <p class="sobretitulo">Odontologia estética · Manaíra</p>
-    <h1>Facetas em resina em <em>João Pessoa</em></h1>
-    <p class="lead">Sorrisos que unem naturalidade, estética e propósito, com a {E(C["rt_nome"])}, na orla de Manaíra.</p>
-    {botao("Agendar pelo WhatsApp")}
-    <p class="nota-google"><a href="{C["google_link"]}" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota {C["google_nota"]} no Google, com {C["google_avaliacoes"]} avaliações</a> <span>({C["google_data"]})</span></p>
-</section>
 </div>
 <main>
-<section class="secao in dra" id="a-dentista">
+<section class="secao tratamentos-secao" id="tratamentos">
+  <div class="in">
+    <h2>Tratamentos</h2>
+    <ul class="tratamentos">
+{linhas}
+    </ul>
+    <p class="outros">Também fazemos <a href="reabilitacao-oral/">reabilitação oral</a> e <a href="clareamento-dental/">clareamento dental</a>.</p>
+  </div>
+</section>
+<section class="dra" id="a-dentista">
+  <div class="in dra-grade">
     <img src="assets/fotos/dra-bethania.webp" width="150" height="150" alt="{E(C["rt_nome"])}" loading="lazy">
-    <div>
-      <p class="sobretitulo">Responsável técnica</p>
-      <h2>{E(C["rt_nome"])}</h2>
-      <p>{E(C["rt_cargo"])}, {E(CRO)}. Na clínica, cada tratamento começa por uma avaliação com ela, que examina, explica as opções e monta o plano para o seu caso.</p>
-    </div>
+    <blockquote>Cada tratamento começa por uma conversa: examinar, explicar as opções e montar o plano certo para o seu sorriso.</blockquote>
+    <p class="dra-nome"><strong>{E(C["rt_nome"])}</strong>{E(C["rt_cargo"])}, {E(CRO)}</p>
+  </div>
 </section>
 <section class="secao in facetas" id="facetas">
     <h2>Antes de fazer facetas, tire suas dúvidas</h2>
     <div class="faq">
 {faq}
     </div>
-</section>
-<section class="secao in" id="tratamentos">
-    <h2>Principais tratamentos</h2>
-    <ul class="tratamentos">
-{linhas}
-    </ul>
-    <p class="outros">Também fazemos <a href="reabilitacao-oral/">reabilitação oral</a> e <a href="clareamento-dental/">clareamento dental</a>.</p>
 </section>
 <section class="secao passos">
   <div class="in">
@@ -175,17 +177,14 @@ def inicial():
   </div>
 </section>
 <section class="orla" id="onde-estamos">
-  <div class="in orla-grade">
-    <img class="orla-foto" src="assets/fotos/fachada.webp" width="1280" height="852" alt="Fachada da clínica na Av. João Maurício, 1259" loading="lazy">
-    <div>
+  <img class="orla-foto" src="assets/fotos/fachada.webp" width="1280" height="852" alt="Fachada da clínica na Av. João Maurício, 1259" loading="lazy">
+  <div class="orla-texto">
     <h2>Na orla de Manaíra</h2>
     <div class="orla-dados">
       <p><strong>Endereço</strong>{E(C["rua"])}<br>{E(C["bairro"])}, {E(C["cidade"])} - {E(C["uf"])}<br>CEP {E(C["cep"])}</p>
       <p><strong>Horário</strong>{horario}</p>
-      <p><strong>Responsável técnica</strong>{E(C["rt_nome"])}<br>{E(C["rt_cargo"])}, {E(CRO)}</p>
     </div>
-    <p class="acoes">{botao("Agendar pelo WhatsApp")}<a class="btn btn-linha" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
-    </div>
+    <p class="acoes">{botao("Agendar pelo WhatsApp", "", "btn btn-claro")}<a class="btn btn-linha" href="{MAPA}" target="_blank" rel="noopener">Ver no mapa</a></p>
   </div>
 </section>
 </main>
@@ -259,7 +258,7 @@ def extras():
     escrever("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
              + "".join(f'  <url><loc>{C["url_base"]}{u}</loc></url>\n' for u in urls) + "</urlset>\n")
     escrever("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {C['url_base']}sitemap.xml\n")
-    escrever("assets/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#c9a96e">BL</text></svg>\n')
+    escrever("assets/favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2b33"/><text x="32" y="43" text-anchor="middle" font-family="Didot,Bodoni 72,Georgia,serif" font-size="30" fill="#f6f5f1">BL</text></svg>\n')
     escrever(".nojekyll", "")
 
 
