@@ -40,7 +40,7 @@ def botao(texto, p="", classe="btn"):
             f'rel="noopener" data-wa data-servico="pagina principal">{icone_wa(p, 22)}<span>{E(texto)}</span></a>')
 
 
-def cabeca(titulo, desc, caminho, p, classe="", ld=True):
+def cabeca(titulo, desc, caminho, p, classe="", ld=True, noindex=False):
     url = C["url_base"] + caminho
     gtm = ns = ""
     if C["gtm"]:
@@ -77,7 +77,7 @@ def cabeca(titulo, desc, caminho, p, classe="", ld=True):
 <title>{E(titulo)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0f2b33">
+{'<meta name="robots" content="noindex">\n' if noindex else ""}<meta name="theme-color" content="#0f2b33">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(desc)}">
@@ -247,6 +247,132 @@ def privacidade():
 """ + rodape(p))
 
 
+# Ícones de linha (24x24, traço) usados na /links/.
+_ICONES = {
+    "dente": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.8 6.5 1.6 0 1.7-4.5 4.2-4.5s2.6 4.5 4.2 4.5c1.8 0 2.3-3.5 2.8-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+    "raio": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 2.8 6.5 1.6 0 1.7-4.5 4.2-4.5s2.6 4.5 4.2 4.5c1.8 0 2.3-3.5 2.8-6.5.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/><path d="M12.8 6.5 10.6 10h2.8l-2.2 3.5"/>',
+    "implante": '<path d="M6 3.5h12c0 3-2 4.5-6 4.5S6 6.5 6 3.5z"/><path d="M9 10h6M9.5 13h5M10 16h4M10.5 19h3"/><path d="M12 8v13"/>',
+    "brilho": '<path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+    "sorriso": '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+    "prancheta": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/>',
+    "estrela": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    "site": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+    "insta": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    "rota": '<path d="M3 11l18-8-8 18-2-8z"/>',
+    "tel": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    "seta": '<path d="m9 6 6 6-6 6"/>',
+    "pin": '<path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    "relogio": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+}
+
+# Cartões da /links/: (nome, subtítulo, trecho da mensagem, ícone, cor).
+SERVICOS_LINKS = [
+    ("Facetas em Resina", "Cor e formato dos dentes", "facetas em resina", "brilho", "areia"),
+    ("Implantes", "Reponha dentes perdidos", "implante dentário", "implante", "mar"),
+    ("Próteses", "Opção indicada para o seu caso", "prótese dentária", "sorriso", "salvia"),
+    ("Tratamento de Canal", "Mantenha o dente natural", "tratamento de canal", "raio", "rosa"),
+    ("Extração de Siso", "Siso doendo ou sem espaço", "extração de siso", "dente", "mar"),
+    ("Avaliação Geral", "Consulta, check-up e orçamento", "check-up geral", "prancheta", "areia"),
+]
+MSG_INSTAGRAM = f'Olá! Vim pelo Instagram da {C["nome"]} e gostaria de agendar uma avaliação'
+
+
+def ico(nome, tam=22):
+    return (f'<svg aria-hidden="true" viewBox="0 0 24 24" width="{tam}" height="{tam}" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            f'{_ICONES[nome]}</svg>')
+
+
+def wa(msg):
+    return f'https://wa.me/{C["whatsapp"]}?text={quote(msg)}'
+
+
+def pagina_links():
+    """Link da bio do Instagram (mesmo modelo da Eko Dental). Uso: python3 _fonte/gerar_site.py links"""
+    p = "../"
+    seta = f'<span class="lk-seta">{ico("seta", 18)}</span>'
+    servicos = "\n".join(
+        f"""      <a class="lk-serv" href="{wa(f'{MSG_INSTAGRAM} de {m}.')}" target="_blank" rel="noopener" data-wa data-servico="links: {E(m)}">
+        <span class="lk-ico c-{cor}">{ico(i)}</span>
+        <strong>{E(n)}</strong>
+        <small>{E(sub)}</small>
+        {seta}
+      </a>""" for n, sub, m, i, cor in SERVICOS_LINKS)
+    corpo = f"""<main class="lk">
+  <header class="lk-topo">
+    <span class="lk-logo" aria-hidden="true">BL</span>
+    <h1>{E(C["nome"])}</h1>
+    <p class="lk-chamada">Odontologia estética · Manaíra, {E(C["cidade"])}</p>
+    <p class="lk-end">{ico("pin", 16)}<span>{E(C["rua"])} · Orla de {E(C["bairro"])}</span></p>
+    <ul class="lk-chips">
+      <li id="lk-status" class="lk-status" hidden></li>
+      <li>{ico("relogio", 15)}<span>Seg–Qui 8h–12h e 14h–19h · Sex até 18h</span></li>
+    </ul>
+  </header>
+
+  <section class="lk-principal" aria-label="Contato">
+    <div class="lk-prova">
+      <img src="{p}assets/fotos/dra-bethania.webp" width="58" height="58" alt="{E(C["rt_nome"])}">
+      <div class="lk-prova-texto">
+        <strong>{E(C["rt_nome"])}</strong>
+        {E(C["rt_cargo"])} · {E(CRO)}
+        <div class="lk-prova-links">
+          <a href="{C["google_link"]}" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span><span><b>{C["google_nota"]}</b> no Google · {C["google_avaliacoes"]} avaliações</span></a>
+          <a href="https://www.instagram.com/{C["instagram_dra"]}/" target="_blank" rel="noopener">{ico("insta", 15)}<span><b>{C["instagram_dra_seguidores"]}</b> seguidores · @{C["instagram_dra"]}</span></a>
+        </div>
+      </div>
+    </div>
+    <a class="lk-wa" href="{wa(MSG_INSTAGRAM + '.')}" target="_blank" rel="noopener" data-wa data-servico="links: principal">
+      <span class="lk-wa-ico">{icone_wa(p, 26)}</span>
+      <span class="lk-wa-txt"><strong>Agendar pelo WhatsApp</strong><small>Recepção · {E(C["telefone_exibicao"])}</small></span>
+      <span class="lk-seta">{ico("seta", 20)}</span>
+    </a>
+    <div class="lk-duo">
+      <a class="lk-sec" href="{MAPA}" target="_blank" rel="noopener">{ico("rota", 18)}<span>Como chegar</span></a>
+      <a class="lk-sec" href="tel:+{C["whatsapp"]}">{ico("tel", 18)}<span>Ligar agora</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-serv-titulo">
+    <h2 id="lk-serv-titulo" class="lk-rotulo">Escolha seu atendimento odontológico</h2>
+    <div class="lk-grade">
+{servicos}
+    </div>
+  </section>
+
+  <section aria-labelledby="lk-mais-titulo">
+    <h2 id="lk-mais-titulo" class="lk-rotulo">Conheça mais</h2>
+    <a class="lk-linha lk-ouro" href="{C["google_link"]}" target="_blank" rel="noopener">
+      <span class="lk-ico c-areia">{ico("estrela")}</span>
+      <span class="lk-linha-txt"><strong>Avaliações no Google</strong><small>Veja relatos reais de pacientes</small></span>
+      {seta}
+    </a>
+    <a class="lk-linha" href="https://www.instagram.com/{C["instagram"]}/" target="_blank" rel="noopener">
+      <span class="lk-ico c-rosa">{ico("insta")}</span>
+      <span class="lk-linha-txt"><strong>Instagram da clínica</strong><small>@{C["instagram"]}</small></span>
+      {seta}
+    </a>
+    <a class="lk-linha" href="{p}">
+      <span class="lk-ico c-mar">{ico("site")}</span>
+      <span class="lk-linha-txt"><strong>Ver site completo</strong><small>Tratamentos, localização e como agendar</small></span>
+      {seta}
+    </a>
+  </section>
+
+  <footer class="lk-rodape">
+    <p>{E(C["nome"])} · {E(ENDERECO)}</p>
+    <p>Responsável técnica: {E(C["rt_nome"])}, {E(C["rt_cargo"].lower())} ({E(CRO)}) · <a href="{p}privacidade/">Privacidade</a></p>
+  </footer>
+</main>
+</body>
+</html>
+"""
+    escrever("links/index.html", cabeca(
+        f'{C["nome"]} | Links',
+        f'Agende na {C["nome"]}, odontologia estética em {C["bairro"]}, {C["cidade"]}: WhatsApp, como chegar, tratamentos e avaliações.',
+        "links/", p, "pagina-links", noindex=True) + corpo)
+
+
 def extras():
     base = urlparse(C["url_base"]).path or "/"
     escrever("404.html", f"""<!doctype html>
@@ -263,10 +389,15 @@ def extras():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["links"]:
+        pagina_links()
+        print("Página /links/ gerada.")
+        sys.exit()
     inicial()
     for t in TODOS:
         servico(t)
     privacidade()
+    pagina_links()
     extras()
     print("Site gerado.")
     if not C["rt_cro"]:

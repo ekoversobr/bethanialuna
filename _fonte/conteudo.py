@@ -19,6 +19,8 @@ CLINICA = {
     "google_data": "dezembro de 2026",
     "google_link": "https://share.google/DyBjAniiO3bAxb5ix",
     "instagram": "clinicabethanialuna",
+    "instagram_dra": "drabethanialunas",
+    "instagram_dra_seguidores": "+80 mil",
     "url_base": "https://ekoversobr.github.io/bethanialuna/",
     "ads_id": "AW-319184529",  # tag do Google Ads da conta Dra Bethania Luna
     "ads_contato": "AW-319184529/F06XCKTN7rIYEJG9mZgB",  # conversão "Contato": clique no WhatsApp

@@ -57,4 +57,22 @@
     avisar(proc || "outro");
     envio.click();
   });
+
+  // Página /links/: selo "Aberto agora / Fechado" pelo horário de João Pessoa.
+  // Seg–Qui 8h–12h e 14h–19h; Sex 8h–12h e 14h–18h.
+  var status = document.getElementById("lk-status");
+  if (status) {
+    try {
+      var partes = {};
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Fortaleza", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false
+      }).formatToParts(new Date()).forEach(function (p) { partes[p.type] = p.value; });
+      var min = (parseInt(partes.hour, 10) % 24) * 60 + parseInt(partes.minute, 10);
+      var fim = { Mon: 1140, Tue: 1140, Wed: 1140, Thu: 1140, Fri: 1080 }[partes.weekday];
+      var aberto = !!fim && ((min >= 480 && min < 720) || (min >= 840 && min < fim));
+      status.textContent = aberto ? "Aberto agora" : "Fechado agora · deixe sua mensagem";
+      status.className = "lk-status " + (aberto ? "aberto" : "fechado");
+      status.hidden = false;
+    } catch (e) { /* navegador antigo: sem selo */ }
+  }
 })();
